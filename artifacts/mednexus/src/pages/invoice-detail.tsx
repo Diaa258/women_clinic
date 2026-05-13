@@ -87,9 +87,12 @@ export default function InvoiceDetail() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1"><Label className="text-xs">Paid Amount (SAR)</Label><Input type="number" value={paidAmount} onChange={(e) => setPaidAmount(e.target.value)} placeholder="0.00" /></div>
               <div className="space-y-1"><Label className="text-xs">Status</Label>
-                <Select value={status} onValueChange={setStatus}>
-                  <SelectTrigger><SelectValue placeholder="Auto" /></SelectTrigger>
-                  <SelectContent>{["paid","unpaid","partial"].map(s => <SelectItem key={s} value={s} className="capitalize">{s}</SelectItem>)}</SelectContent>
+                <Select value={status || "_keep"} onValueChange={(v) => setStatus(v === "_keep" ? "" : v)}>
+                  <SelectTrigger><SelectValue placeholder="Keep current" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="_keep">Keep current</SelectItem>
+                    {["paid","unpaid","partial"].map(s => <SelectItem key={s} value={s} className="capitalize">{s}</SelectItem>)}
+                  </SelectContent>
                 </Select>
               </div>
             </div>

@@ -16,7 +16,7 @@ const ROLE_COLORS: Record<string, string> = {
 
 export default function Users() {
   const { toast } = useToast();
-  const { data, isLoading, refetch } = useListUsers({ limit: 50 });
+  const { data, isLoading, refetch } = useListUsers({ limit: 50 } as any);
   const create = useCreateUser();
   const { data: branches } = useListBranches();
   const [open, setOpen] = useState(false);

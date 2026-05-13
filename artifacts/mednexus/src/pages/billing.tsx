@@ -12,8 +12,8 @@ const STATUS_COLORS: Record<string, string> = {
 
 export default function Billing() {
   const [, setLocation] = useLocation();
-  const [statusFilter, setStatusFilter] = useState("");
-  const { data, isLoading } = useListInvoices({ status: statusFilter || undefined, limit: 50 });
+  const [statusFilter, setStatusFilter] = useState("_all");
+  const { data, isLoading } = useListInvoices({ status: statusFilter === "_all" ? undefined : statusFilter, limit: 50 });
 
   const totalRevenue = (data?.data ?? []).reduce((s, i) => s + Number(i.paidAmount), 0);
   const totalPending = (data?.data ?? []).reduce((s, i) => s + (Number(i.totalAmount) - Number(i.paidAmount)), 0);
@@ -31,7 +31,7 @@ export default function Billing() {
       <Select value={statusFilter} onValueChange={setStatusFilter}>
         <SelectTrigger className="w-44"><SelectValue placeholder="All statuses" /></SelectTrigger>
         <SelectContent>
-          <SelectItem value="">All statuses</SelectItem>
+          <SelectItem value="_all">All statuses</SelectItem>
           {["paid","unpaid","partial"].map(s => <SelectItem key={s} value={s} className="capitalize">{s}</SelectItem>)}
         </SelectContent>
       </Select>

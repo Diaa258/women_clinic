@@ -51,10 +51,10 @@ export default function Appointments() {
 
       <div className="flex gap-3">
         <Input type="date" value={dateFilter} onChange={(e) => setDateFilter(e.target.value)} className="w-44" />
-        <Select value={statusFilter} onValueChange={setStatusFilter}>
+        <Select value={statusFilter || "_all"} onValueChange={(v) => setStatusFilter(v === "_all" ? "" : v)}>
           <SelectTrigger className="w-44"><SelectValue placeholder="All statuses" /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All statuses</SelectItem>
+            <SelectItem value="_all">All statuses</SelectItem>
             {["booked","arrived","waiting","in_progress","completed","cancelled"].map(s => (
               <SelectItem key={s} value={s} className="capitalize">{s.replace("_", " ")}</SelectItem>
             ))}

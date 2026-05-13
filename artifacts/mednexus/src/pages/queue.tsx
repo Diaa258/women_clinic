@@ -74,10 +74,10 @@ export default function Queue() {
           <SelectTrigger className="w-60"><SelectValue placeholder="Select branch" /></SelectTrigger>
           <SelectContent>{(branches ?? []).map(b => <SelectItem key={b.id} value={b.id}>{b.name}</SelectItem>)}</SelectContent>
         </Select>
-        <Select value={doctorId} onValueChange={setDoctorId}>
+        <Select value={doctorId || "_all"} onValueChange={(v) => setDoctorId(v === "_all" ? "" : v)}>
           <SelectTrigger className="w-48"><SelectValue placeholder="All doctors" /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All doctors</SelectItem>
+            <SelectItem value="_all">All doctors</SelectItem>
             {(doctors ?? []).map(d => <SelectItem key={d.id} value={d.id}>Dr. {d.user?.firstName} {d.user?.lastName}</SelectItem>)}
           </SelectContent>
         </Select>

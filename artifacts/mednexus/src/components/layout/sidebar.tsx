@@ -64,8 +64,7 @@ export function Sidebar() {
           const isActive = location.startsWith(item.href);
           const Icon = item.icon;
           return (
-            <Link key={item.href} href={item.href}>
-              <a className={cn(
+            <Link key={item.href} href={item.href} className={cn(
                 "flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
                 isActive 
                   ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-sm" 
@@ -73,7 +72,6 @@ export function Sidebar() {
               )}>
                 <Icon className="w-4 h-4" />
                 {item.label}
-              </a>
             </Link>
           );
         })}
