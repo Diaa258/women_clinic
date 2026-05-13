@@ -77,7 +77,7 @@ export default function Doctors() {
             </div>
             <div className="grid grid-cols-2 gap-y-1 text-sm">
               {doc.licenseNumber && <div className="text-muted-foreground">License: <span className="text-foreground">{doc.licenseNumber}</span></div>}
-              {doc.consultationFee && <div className="flex items-center gap-1 text-muted-foreground"><DollarSign className="w-3.5 h-3.5" />SAR {Number(doc.consultationFee).toLocaleString()}</div>}
+              {doc.consultationFee && <div className="flex items-center gap-1 text-muted-foreground"><DollarSign className="w-3.5 h-3.5" />EGP {Number(doc.consultationFee).toLocaleString()}</div>}
               {(doc.startTime || doc.endTime) && <div className="flex items-center gap-1 text-muted-foreground col-span-2"><Clock className="w-3.5 h-3.5" />{doc.startTime} – {doc.endTime}</div>}
               {doc.workingDays && <div className="text-muted-foreground col-span-2">Days: {doc.workingDays}</div>}
             </div>

@@ -66,16 +66,16 @@ export default function InvoiceDetail() {
                 <tr key={i} className="border-b last:border-0">
                   <td className="py-2 pr-4">{item.description}</td>
                   <td className="py-2 pr-4 text-right">{item.quantity ?? 1}</td>
-                  <td className="py-2 text-right">SAR {(item.amount * (item.quantity ?? 1)).toLocaleString()}</td>
+                  <td className="py-2 text-right">EGP {(item.amount * (item.quantity ?? 1)).toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>
           </table>
 
           <div className="pt-3 border-t space-y-1 text-sm">
-            <div className="flex justify-between"><span>Total</span><span className="font-bold">SAR {Number(inv.totalAmount).toLocaleString()}</span></div>
-            <div className="flex justify-between text-green-600"><span>Paid</span><span className="font-semibold">SAR {Number(inv.paidAmount).toLocaleString()}</span></div>
-            <div className="flex justify-between text-red-600 font-semibold"><span>Balance</span><span>SAR {(Number(inv.totalAmount) - Number(inv.paidAmount)).toLocaleString()}</span></div>
+            <div className="flex justify-between"><span>Total</span><span className="font-bold">EGP {Number(inv.totalAmount).toLocaleString()}</span></div>
+            <div className="flex justify-between text-green-600"><span>Paid</span><span className="font-semibold">EGP {Number(inv.paidAmount).toLocaleString()}</span></div>
+            <div className="flex justify-between text-red-600 font-semibold"><span>Balance</span><span>EGP {(Number(inv.totalAmount) - Number(inv.paidAmount)).toLocaleString()}</span></div>
           </div>
         </CardContent>
       </Card>
@@ -85,7 +85,7 @@ export default function InvoiceDetail() {
           <CardContent className="pt-5 space-y-4">
             <h3 className="font-semibold text-sm">Record Payment</h3>
             <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-1"><Label className="text-xs">Paid Amount (SAR)</Label><Input type="number" value={paidAmount} onChange={(e) => setPaidAmount(e.target.value)} placeholder="0.00" /></div>
+              <div className="space-y-1"><Label className="text-xs">Paid Amount (EGP)</Label><Input type="number" value={paidAmount} onChange={(e) => setPaidAmount(e.target.value)} placeholder="0.00" /></div>
               <div className="space-y-1"><Label className="text-xs">Status</Label>
                 <Select value={status || "_keep"} onValueChange={(v) => setStatus(v === "_keep" ? "" : v)}>
                   <SelectTrigger><SelectValue placeholder="Keep current" /></SelectTrigger>

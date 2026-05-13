@@ -50,7 +50,7 @@ export default function Dashboard() {
         <StatCard title="Total Patients" value={stats?.totalPatients ?? 0} icon={Users} />
         <StatCard title="Today's Appointments" value={stats?.totalAppointmentsToday ?? 0} icon={Calendar} />
         <StatCard title="Active Pregnancies" value={stats?.activePregnancies ?? 0} icon={Baby} color="text-pink-500" />
-        <StatCard title="Total Revenue" value={`SAR ${(stats?.totalRevenue ?? 0).toLocaleString()}`} icon={TrendingUp} color="text-green-500" sub={`SAR ${(stats?.pendingBills ?? 0).toLocaleString()} pending`} />
+        <StatCard title="Total Revenue" value={`EGP ${(stats?.totalRevenue ?? 0).toLocaleString()}`} icon={TrendingUp} color="text-green-500" sub={`EGP ${(stats?.pendingBills ?? 0).toLocaleString()} pending`} />
       </div>
 
       {/* Today's Queue + Revenue Chart */}
@@ -72,7 +72,7 @@ export default function Dashboard() {
                   <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
                   <XAxis dataKey="date" tick={{ fontSize: 11 }} tickFormatter={(v) => v.slice(5)} />
                   <YAxis tick={{ fontSize: 11 }} />
-                  <Tooltip formatter={(v: number) => [`SAR ${v.toLocaleString()}`, "Revenue"]} />
+                  <Tooltip formatter={(v: number) => [`EGP ${v.toLocaleString()}`, "Revenue"]} />
                   <Area type="monotone" dataKey="revenue" stroke="hsl(var(--primary))" fill="url(#revGrad)" strokeWidth={2} />
                 </AreaChart>
               </ResponsiveContainer>
@@ -170,7 +170,7 @@ export default function Dashboard() {
                       <td className="py-2.5 pr-4 text-right">{doc.totalAppointments}</td>
                       <td className="py-2.5 pr-4 text-right text-green-600 font-medium">{doc.completedAppointments}</td>
                       <td className="py-2.5 pr-4 text-right">{doc.totalPatients}</td>
-                      <td className="py-2.5 text-right font-medium">SAR {doc.totalRevenue.toLocaleString()}</td>
+                      <td className="py-2.5 text-right font-medium">EGP {doc.totalRevenue.toLocaleString()}</td>
                     </tr>
                   ))}
                 </tbody>

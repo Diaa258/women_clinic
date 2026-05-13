@@ -164,7 +164,7 @@ export default function PatientDetail() {
                 <div key={inv.id} className="p-3 rounded-lg border hover:bg-muted/30 cursor-pointer flex items-center justify-between" onClick={() => setLocation(`/billing/${inv.id}`)}>
                   <div>
                     <p className="text-sm font-medium">{new Date(inv.createdAt).toLocaleDateString()}</p>
-                    <p className="text-sm text-muted-foreground">SAR {Number(inv.totalAmount).toLocaleString()}</p>
+                    <p className="text-sm text-muted-foreground">EGP {Number(inv.totalAmount).toLocaleString()}</p>
                   </div>
                   <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${STATUS_COLORS[inv.status]}`}>{inv.status}</span>
                 </div>

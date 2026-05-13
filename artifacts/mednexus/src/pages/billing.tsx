@@ -23,7 +23,7 @@ export default function Billing() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Billing</h1>
-          <p className="text-sm text-muted-foreground mt-1">SAR {totalRevenue.toLocaleString()} collected · SAR {totalPending.toLocaleString()} pending</p>
+          <p className="text-sm text-muted-foreground mt-1">EGP {totalRevenue.toLocaleString()} collected · EGP {totalPending.toLocaleString()} pending</p>
         </div>
         <Button onClick={() => setLocation("/billing/new")}><Plus className="w-4 h-4 mr-2" />New Invoice</Button>
       </div>
@@ -47,8 +47,8 @@ export default function Billing() {
                 </div>
                 <div className="text-right flex items-center gap-4">
                   <div>
-                    <p className="font-bold">SAR {Number(inv.totalAmount).toLocaleString()}</p>
-                    {inv.status === "partial" && <p className="text-xs text-muted-foreground">Paid: SAR {Number(inv.paidAmount).toLocaleString()}</p>}
+                    <p className="font-bold">EGP {Number(inv.totalAmount).toLocaleString()}</p>
+                    {inv.status === "partial" && <p className="text-xs text-muted-foreground">Paid: EGP {Number(inv.paidAmount).toLocaleString()}</p>}
                   </div>
                   <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${STATUS_COLORS[inv.status]}`}>{inv.status}</span>
                 </div>

@@ -68,7 +68,7 @@ export default function NewInvoice() {
               <Button type="button" variant="ghost" size="icon" onClick={() => removeItem(i)} disabled={items.length === 1} className="text-destructive"><Trash2 className="w-4 h-4" /></Button>
             </CardContent></Card>
           ))}
-          <div className="text-right font-bold text-lg">Total: SAR {total.toLocaleString()}</div>
+          <div className="text-right font-bold text-lg">Total: EGP {total.toLocaleString()}</div>
         </div>
 
         <div className="flex gap-3">
