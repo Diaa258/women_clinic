@@ -3,20 +3,44 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: MEDNEXUS OMEGA - Women & Obstetrics Clinic OS API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: users
+    description: User management
+  - name: branches
+    description: Branch management
+  - name: doctors
+    description: Doctor management
+  - name: patients
+    description: Patient management
+  - name: appointments
+    description: Appointment scheduling
+  - name: queue
+    description: Queue management
+  - name: encounters
+    description: Clinical encounters/visits
+  - name: prescriptions
+    description: Prescription management
+  - name: pregnancy
+    description: Pregnancy tracking
+  - name: billing
+    description: Billing and invoices
+  - name: dashboard
+    description: Dashboard analytics
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +48,1088 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ─── Auth ────────────────────────────────────────────────────────────────
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthTokens"
+        "401":
+          description: Invalid credentials
+
+  /auth/refresh:
+    post:
+      operationId: refreshToken
+      tags: [auth]
+      summary: Refresh access token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefreshInput"
+      responses:
+        "200":
+          description: New tokens
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthTokens"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "204":
+          description: Logged out
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  # ─── Users ───────────────────────────────────────────────────────────────
+  /users:
+    get:
+      operationId: listUsers
+      tags: [users]
+      summary: List users
+      parameters:
+        - name: branchId
+          in: query
+          schema:
+            type: string
+        - name: role
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserList"
+    post:
+      operationId: createUser
+      tags: [users]
+      summary: Create user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserInput"
+      responses:
+        "201":
+          description: Created user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/{id}:
+    get:
+      operationId: getUser
+      tags: [users]
+      summary: Get user by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    patch:
+      operationId: updateUser
+      tags: [users]
+      summary: Update user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserUpdate"
+      responses:
+        "200":
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    delete:
+      operationId: deleteUser
+      tags: [users]
+      summary: Delete user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+
+  # ─── Branches ────────────────────────────────────────────────────────────
+  /branches:
+    get:
+      operationId: listBranches
+      tags: [branches]
+      summary: List branches
+      responses:
+        "200":
+          description: List of branches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Branch"
+    post:
+      operationId: createBranch
+      tags: [branches]
+      summary: Create branch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BranchInput"
+      responses:
+        "201":
+          description: Created branch
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Branch"
+
+  /branches/{id}:
+    get:
+      operationId: getBranch
+      tags: [branches]
+      summary: Get branch
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Branch
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Branch"
+    patch:
+      operationId: updateBranch
+      tags: [branches]
+      summary: Update branch
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BranchUpdate"
+      responses:
+        "200":
+          description: Updated branch
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Branch"
+
+  # ─── Doctors ─────────────────────────────────────────────────────────────
+  /doctors:
+    get:
+      operationId: listDoctors
+      tags: [doctors]
+      summary: List doctors
+      parameters:
+        - name: branchId
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of doctors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Doctor"
+    post:
+      operationId: createDoctor
+      tags: [doctors]
+      summary: Create doctor profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DoctorInput"
+      responses:
+        "201":
+          description: Created doctor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Doctor"
+
+  /doctors/{id}:
+    get:
+      operationId: getDoctor
+      tags: [doctors]
+      summary: Get doctor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Doctor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Doctor"
+    patch:
+      operationId: updateDoctor
+      tags: [doctors]
+      summary: Update doctor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DoctorUpdate"
+      responses:
+        "200":
+          description: Updated doctor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Doctor"
+
+  # ─── Patients ─────────────────────────────────────────────────────────────
+  /patients:
+    get:
+      operationId: listPatients
+      tags: [patients]
+      summary: List patients
+      parameters:
+        - name: branchId
+          in: query
+          schema:
+            type: string
+        - name: doctorId
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Patient list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PatientList"
+    post:
+      operationId: createPatient
+      tags: [patients]
+      summary: Register patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatientInput"
+      responses:
+        "201":
+          description: Created patient
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Patient"
+
+  /patients/{id}:
+    get:
+      operationId: getPatient
+      tags: [patients]
+      summary: Get patient
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Patient
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Patient"
+    patch:
+      operationId: updatePatient
+      tags: [patients]
+      summary: Update patient
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatientUpdate"
+      responses:
+        "200":
+          description: Updated patient
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Patient"
+
+  /patients/{id}/summary:
+    get:
+      operationId: getPatientSummary
+      tags: [patients]
+      summary: Get patient clinical summary (recent visits, active pregnancy, active prescriptions)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Patient summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PatientSummary"
+
+  # ─── Appointments ─────────────────────────────────────────────────────────
+  /appointments:
+    get:
+      operationId: listAppointments
+      tags: [appointments]
+      summary: List appointments
+      parameters:
+        - name: branchId
+          in: query
+          schema:
+            type: string
+        - name: doctorId
+          in: query
+          schema:
+            type: string
+        - name: patientId
+          in: query
+          schema:
+            type: string
+        - name: date
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+      responses:
+        "200":
+          description: Appointment list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppointmentList"
+    post:
+      operationId: createAppointment
+      tags: [appointments]
+      summary: Book appointment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AppointmentInput"
+      responses:
+        "201":
+          description: Created appointment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Appointment"
+
+  /appointments/{id}:
+    get:
+      operationId: getAppointment
+      tags: [appointments]
+      summary: Get appointment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Appointment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Appointment"
+    patch:
+      operationId: updateAppointment
+      tags: [appointments]
+      summary: Update appointment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AppointmentUpdate"
+      responses:
+        "200":
+          description: Updated appointment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Appointment"
+    delete:
+      operationId: deleteAppointment
+      tags: [appointments]
+      summary: Cancel appointment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Cancelled
+
+  # ─── Queue ────────────────────────────────────────────────────────────────
+  /queue:
+    get:
+      operationId: getQueue
+      tags: [queue]
+      summary: Get today's queue for a branch/doctor
+      parameters:
+        - name: branchId
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: doctorId
+          in: query
+          schema:
+            type: string
+        - name: date
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        "200":
+          description: Queue entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/QueueEntry"
+
+  /queue/{appointmentId}/status:
+    patch:
+      operationId: updateQueueStatus
+      tags: [queue]
+      summary: Update appointment queue status
+      parameters:
+        - name: appointmentId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QueueStatusUpdate"
+      responses:
+        "200":
+          description: Updated entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QueueEntry"
+
+  # ─── Encounters ───────────────────────────────────────────────────────────
+  /encounters:
+    get:
+      operationId: listEncounters
+      tags: [encounters]
+      summary: List encounters
+      parameters:
+        - name: patientId
+          in: query
+          schema:
+            type: string
+        - name: doctorId
+          in: query
+          schema:
+            type: string
+        - name: branchId
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Encounter list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EncounterList"
+    post:
+      operationId: createEncounter
+      tags: [encounters]
+      summary: Create encounter/visit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EncounterInput"
+      responses:
+        "201":
+          description: Created encounter
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Encounter"
+
+  /encounters/{id}:
+    get:
+      operationId: getEncounter
+      tags: [encounters]
+      summary: Get encounter
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Encounter
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Encounter"
+    patch:
+      operationId: updateEncounter
+      tags: [encounters]
+      summary: Update encounter
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EncounterUpdate"
+      responses:
+        "200":
+          description: Updated encounter
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Encounter"
+
+  # ─── Prescriptions ────────────────────────────────────────────────────────
+  /prescriptions:
+    get:
+      operationId: listPrescriptions
+      tags: [prescriptions]
+      summary: List prescriptions
+      parameters:
+        - name: patientId
+          in: query
+          schema:
+            type: string
+        - name: encounterId
+          in: query
+          schema:
+            type: string
+        - name: doctorId
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Prescription list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrescriptionList"
+    post:
+      operationId: createPrescription
+      tags: [prescriptions]
+      summary: Create prescription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PrescriptionInput"
+      responses:
+        "201":
+          description: Created prescription
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Prescription"
+
+  /prescriptions/{id}:
+    get:
+      operationId: getPrescription
+      tags: [prescriptions]
+      summary: Get prescription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Prescription
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Prescription"
+    patch:
+      operationId: updatePrescription
+      tags: [prescriptions]
+      summary: Update prescription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PrescriptionUpdate"
+      responses:
+        "200":
+          description: Updated prescription
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Prescription"
+
+  # ─── Pregnancy ────────────────────────────────────────────────────────────
+  /pregnancy:
+    get:
+      operationId: listPregnancyRecords
+      tags: [pregnancy]
+      summary: List pregnancy records
+      parameters:
+        - name: patientId
+          in: query
+          schema:
+            type: string
+        - name: branchId
+          in: query
+          schema:
+            type: string
+        - name: active
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Pregnancy records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PregnancyRecord"
+    post:
+      operationId: createPregnancyRecord
+      tags: [pregnancy]
+      summary: Create pregnancy record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyRecord"
+
+  /pregnancy/{id}:
+    get:
+      operationId: getPregnancyRecord
+      tags: [pregnancy]
+      summary: Get pregnancy record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Pregnancy record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyRecord"
+    patch:
+      operationId: updatePregnancyRecord
+      tags: [pregnancy]
+      summary: Update pregnancy record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyRecord"
+
+  # ─── Billing ──────────────────────────────────────────────────────────────
+  /invoices:
+    get:
+      operationId: listInvoices
+      tags: [billing]
+      summary: List invoices
+      parameters:
+        - name: branchId
+          in: query
+          schema:
+            type: string
+        - name: patientId
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Invoice list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InvoiceList"
+    post:
+      operationId: createInvoice
+      tags: [billing]
+      summary: Create invoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InvoiceInput"
+      responses:
+        "201":
+          description: Created invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+
+  /invoices/{id}:
+    get:
+      operationId: getInvoice
+      tags: [billing]
+      summary: Get invoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+    patch:
+      operationId: updateInvoice
+      tags: [billing]
+      summary: Update invoice (record payment)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InvoiceUpdate"
+      responses:
+        "200":
+          description: Updated invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+
+  # ─── Dashboard ────────────────────────────────────────────────────────────
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get aggregate dashboard stats
+      parameters:
+        - name: branchId
+          in: query
+          schema:
+            type: string
+        - name: doctorId
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Dashboard statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /dashboard/today:
+    get:
+      operationId: getTodayOverview
+      tags: [dashboard]
+      summary: Get today's overview (appointments, queue, revenue)
+      parameters:
+        - name: branchId
+          in: query
+          schema:
+            type: string
+        - name: doctorId
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Today's overview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodayOverview"
+
+  /dashboard/revenue:
+    get:
+      operationId: getRevenueChart
+      tags: [dashboard]
+      summary: Get revenue data for chart (last 30 days)
+      parameters:
+        - name: branchId
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Revenue chart data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RevenueDataPoint"
+
+  /dashboard/doctor-performance:
+    get:
+      operationId: getDoctorPerformance
+      tags: [dashboard]
+      summary: Get doctor performance summary
+      parameters:
+        - name: branchId
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Doctor performance
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DoctorPerformance"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +1137,900 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    # ─── Auth ───────────────────────────────────────────────────────────────
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+
+    RefreshInput:
+      type: object
+      required: [refreshToken]
+      properties:
+        refreshToken:
+          type: string
+
+    AuthTokens:
+      type: object
+      required: [accessToken, refreshToken, user]
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        user:
+          $ref: "#/components/schemas/User"
+
+    # ─── Users ──────────────────────────────────────────────────────────────
+    User:
+      type: object
+      required: [id, email, firstName, lastName, role, isActive, createdAt]
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        role:
+          type: string
+          enum: [super_admin, branch_manager, doctor, reception, patient]
+        branchId:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+    UserList:
+      type: object
+      required: [data, total, page, limit]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    UserInput:
+      type: object
+      required: [email, password, firstName, lastName, role]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        firstName:
+          type: string
+        lastName:
+          type: string
+        role:
+          type: string
+          enum: [super_admin, branch_manager, doctor, reception, patient]
+        branchId:
+          type: string
+
+    UserUpdate:
+      type: object
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        role:
+          type: string
+          enum: [super_admin, branch_manager, doctor, reception, patient]
+        branchId:
+          type: string
+        isActive:
+          type: boolean
+
+    # ─── Branches ───────────────────────────────────────────────────────────
+    Branch:
+      type: object
+      required: [id, name, isActive, createdAt]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        address:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+    BranchInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        address:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+
+    BranchUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        address:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        isActive:
+          type: boolean
+
+    # ─── Doctors ────────────────────────────────────────────────────────────
+    Doctor:
+      type: object
+      required: [id, userId, branchId, specialization, createdAt]
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        branchId:
+          type: string
+        specialization:
+          type: string
+        licenseNumber:
+          type: ["string", "null"]
+        consultationFee:
+          type: ["number", "null"]
+        workingDays:
+          type: ["string", "null"]
+        startTime:
+          type: ["string", "null"]
+        endTime:
+          type: ["string", "null"]
+        user:
+          $ref: "#/components/schemas/User"
+        createdAt:
+          type: string
+          format: date-time
+
+    DoctorInput:
+      type: object
+      required: [userId, branchId, specialization]
+      properties:
+        userId:
+          type: string
+        branchId:
+          type: string
+        specialization:
+          type: string
+        licenseNumber:
+          type: string
+        consultationFee:
+          type: number
+        workingDays:
+          type: string
+        startTime:
+          type: string
+        endTime:
+          type: string
+
+    DoctorUpdate:
+      type: object
+      properties:
+        specialization:
+          type: string
+        licenseNumber:
+          type: string
+        consultationFee:
+          type: number
+        workingDays:
+          type: string
+        startTime:
+          type: string
+        endTime:
+          type: string
+
+    # ─── Patients ───────────────────────────────────────────────────────────
+    Patient:
+      type: object
+      required: [id, firstName, lastName, phone, branchId, createdAt]
+      properties:
+        id:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        phone:
+          type: string
+        email:
+          type: ["string", "null"]
+        dateOfBirth:
+          type: ["string", "null"]
+          format: date
+        nationalId:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        bloodGroup:
+          type: ["string", "null"]
+        maritalStatus:
+          type: ["string", "null"]
+        allergies:
+          type: ["string", "null"]
+        chronicDiseases:
+          type: ["string", "null"]
+        branchId:
+          type: string
+        assignedDoctorId:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+    PatientList:
+      type: object
+      required: [data, total, page, limit]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Patient"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    PatientInput:
+      type: object
+      required: [firstName, lastName, phone, branchId]
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        dateOfBirth:
+          type: string
+          format: date
+        nationalId:
+          type: string
+        address:
+          type: string
+        bloodGroup:
+          type: string
+          enum: [A+, A-, B+, B-, AB+, AB-, O+, O-]
+        maritalStatus:
+          type: string
+          enum: [single, married, divorced, widowed]
+        allergies:
+          type: string
+        chronicDiseases:
+          type: string
+        branchId:
+          type: string
+        assignedDoctorId:
+          type: string
+
+    PatientUpdate:
+      type: object
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        dateOfBirth:
+          type: string
+        address:
+          type: string
+        bloodGroup:
+          type: string
+        maritalStatus:
+          type: string
+        allergies:
+          type: string
+        chronicDiseases:
+          type: string
+        assignedDoctorId:
+          type: string
+
+    PatientSummary:
+      type: object
+      required: [patient, totalVisits, lastVisit, activePregnancy, activePrescriptions, pendingInvoices]
+      properties:
+        patient:
+          $ref: "#/components/schemas/Patient"
+        totalVisits:
+          type: integer
+        lastVisit:
+          type: ["string", "null"]
+          format: date-time
+        activePregnancy:
+          oneOf:
+            - $ref: "#/components/schemas/PregnancyRecord"
+            - type: "null"
+        activePrescriptions:
+          type: integer
+        pendingInvoices:
+          type: integer
+
+    # ─── Appointments ────────────────────────────────────────────────────────
+    Appointment:
+      type: object
+      required: [id, patientId, doctorId, branchId, appointmentDate, status, createdAt]
+      properties:
+        id:
+          type: string
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        branchId:
+          type: string
+        appointmentDate:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [booked, arrived, waiting, in_progress, completed, cancelled]
+        queueNumber:
+          type: ["integer", "null"]
+        notes:
+          type: ["string", "null"]
+        patient:
+          $ref: "#/components/schemas/Patient"
+        doctor:
+          $ref: "#/components/schemas/Doctor"
+        createdAt:
+          type: string
+          format: date-time
+
+    AppointmentList:
+      type: object
+      required: [data, total, page, limit]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Appointment"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    AppointmentInput:
+      type: object
+      required: [patientId, doctorId, branchId, appointmentDate]
+      properties:
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        branchId:
+          type: string
+        appointmentDate:
+          type: string
+          format: date-time
+        notes:
+          type: string
+
+    AppointmentUpdate:
+      type: object
+      properties:
+        appointmentDate:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [booked, arrived, waiting, in_progress, completed, cancelled]
+        notes:
+          type: string
+
+    # ─── Queue ──────────────────────────────────────────────────────────────
+    QueueEntry:
+      type: object
+      required: [appointmentId, patientId, doctorId, queueNumber, status, appointmentDate]
+      properties:
+        appointmentId:
+          type: string
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        queueNumber:
+          type: ["integer", "null"]
+        status:
+          type: string
+          enum: [booked, arrived, waiting, in_progress, completed, cancelled]
+        appointmentDate:
+          type: string
+          format: date-time
+        patient:
+          $ref: "#/components/schemas/Patient"
+        doctor:
+          $ref: "#/components/schemas/Doctor"
+
+    QueueStatusUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [booked, arrived, waiting, in_progress, completed, cancelled]
+
+    # ─── Encounters ──────────────────────────────────────────────────────────
+    Encounter:
+      type: object
+      required: [id, patientId, doctorId, branchId, visitDate, createdAt]
+      properties:
+        id:
+          type: string
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        branchId:
+          type: string
+        appointmentId:
+          type: ["string", "null"]
+        visitDate:
+          type: string
+          format: date-time
+        symptoms:
+          type: ["string", "null"]
+        diagnosis:
+          type: ["string", "null"]
+        clinicalNotes:
+          type: ["string", "null"]
+        vitalsBp:
+          type: ["string", "null"]
+        vitalsWeight:
+          type: ["number", "null"]
+        vitalsHeight:
+          type: ["number", "null"]
+        vitalsTemp:
+          type: ["number", "null"]
+        followUpDate:
+          type: ["string", "null"]
+          format: date
+        patient:
+          $ref: "#/components/schemas/Patient"
+        doctor:
+          $ref: "#/components/schemas/Doctor"
+        createdAt:
+          type: string
+          format: date-time
+
+    EncounterList:
+      type: object
+      required: [data, total, page, limit]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Encounter"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    EncounterInput:
+      type: object
+      required: [patientId, doctorId, branchId, visitDate]
+      properties:
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        branchId:
+          type: string
+        appointmentId:
+          type: string
+        visitDate:
+          type: string
+          format: date-time
+        symptoms:
+          type: string
+        diagnosis:
+          type: string
+        clinicalNotes:
+          type: string
+        vitalsBp:
+          type: string
+        vitalsWeight:
+          type: number
+        vitalsHeight:
+          type: number
+        vitalsTemp:
+          type: number
+        followUpDate:
+          type: string
+          format: date
+
+    EncounterUpdate:
+      type: object
+      properties:
+        symptoms:
+          type: string
+        diagnosis:
+          type: string
+        clinicalNotes:
+          type: string
+        vitalsBp:
+          type: string
+        vitalsWeight:
+          type: number
+        vitalsHeight:
+          type: number
+        vitalsTemp:
+          type: number
+        followUpDate:
+          type: string
+          format: date
+
+    # ─── Prescriptions ───────────────────────────────────────────────────────
+    PrescriptionItem:
+      type: object
+      required: [medication, dosage, frequency, duration]
+      properties:
+        medication:
+          type: string
+        dosage:
+          type: string
+        frequency:
+          type: string
+        duration:
+          type: string
+        notes:
+          type: ["string", "null"]
+
+    Prescription:
+      type: object
+      required: [id, patientId, doctorId, branchId, medications, createdAt]
+      properties:
+        id:
+          type: string
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        branchId:
+          type: string
+        encounterId:
+          type: ["string", "null"]
+        medications:
+          type: array
+          items:
+            $ref: "#/components/schemas/PrescriptionItem"
+        notes:
+          type: ["string", "null"]
+        patient:
+          $ref: "#/components/schemas/Patient"
+        doctor:
+          $ref: "#/components/schemas/Doctor"
+        createdAt:
+          type: string
+          format: date-time
+
+    PrescriptionList:
+      type: object
+      required: [data, total, page, limit]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Prescription"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    PrescriptionInput:
+      type: object
+      required: [patientId, doctorId, branchId, medications]
+      properties:
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        branchId:
+          type: string
+        encounterId:
+          type: string
+        medications:
+          type: array
+          items:
+            $ref: "#/components/schemas/PrescriptionItem"
+        notes:
+          type: string
+
+    PrescriptionUpdate:
+      type: object
+      properties:
+        medications:
+          type: array
+          items:
+            $ref: "#/components/schemas/PrescriptionItem"
+        notes:
+          type: string
+
+    # ─── Pregnancy ───────────────────────────────────────────────────────────
+    PregnancyRecord:
+      type: object
+      required: [id, patientId, branchId, lmpDate, eddDate, currentWeek, isActive, createdAt]
+      properties:
+        id:
+          type: string
+        patientId:
+          type: string
+        branchId:
+          type: string
+        doctorId:
+          type: ["string", "null"]
+        lmpDate:
+          type: string
+          format: date
+        eddDate:
+          type: string
+          format: date
+        currentWeek:
+          type: integer
+        gravida:
+          type: ["integer", "null"]
+        para:
+          type: ["integer", "null"]
+        fetalNotes:
+          type: ["string", "null"]
+        alerts:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        patient:
+          $ref: "#/components/schemas/Patient"
+        createdAt:
+          type: string
+          format: date-time
+
+    PregnancyInput:
+      type: object
+      required: [patientId, branchId, lmpDate]
+      properties:
+        patientId:
+          type: string
+        branchId:
+          type: string
+        doctorId:
+          type: string
+        lmpDate:
+          type: string
+          format: date
+        gravida:
+          type: integer
+        para:
+          type: integer
+        fetalNotes:
+          type: string
+        alerts:
+          type: string
+
+    PregnancyUpdate:
+      type: object
+      properties:
+        fetalNotes:
+          type: string
+        alerts:
+          type: string
+        gravida:
+          type: integer
+        para:
+          type: integer
+        isActive:
+          type: boolean
+
+    # ─── Billing ─────────────────────────────────────────────────────────────
+    InvoiceItem:
+      type: object
+      required: [description, amount]
+      properties:
+        description:
+          type: string
+        amount:
+          type: number
+        quantity:
+          type: integer
+
+    Invoice:
+      type: object
+      required: [id, patientId, branchId, items, totalAmount, paidAmount, status, createdAt]
+      properties:
+        id:
+          type: string
+        patientId:
+          type: string
+        branchId:
+          type: string
+        encounterId:
+          type: ["string", "null"]
+        doctorId:
+          type: ["string", "null"]
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InvoiceItem"
+        totalAmount:
+          type: number
+        paidAmount:
+          type: number
+        status:
+          type: string
+          enum: [paid, unpaid, partial]
+        notes:
+          type: ["string", "null"]
+        patient:
+          $ref: "#/components/schemas/Patient"
+        createdAt:
+          type: string
+          format: date-time
+
+    InvoiceList:
+      type: object
+      required: [data, total, page, limit]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Invoice"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    InvoiceInput:
+      type: object
+      required: [patientId, branchId, items]
+      properties:
+        patientId:
+          type: string
+        branchId:
+          type: string
+        encounterId:
+          type: string
+        doctorId:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InvoiceItem"
+        notes:
+          type: string
+
+    InvoiceUpdate:
+      type: object
+      properties:
+        paidAmount:
+          type: number
+        status:
+          type: string
+          enum: [paid, unpaid, partial]
+        notes:
+          type: string
+
+    # ─── Dashboard ────────────────────────────────────────────────────────────
+    DashboardStats:
+      type: object
+      required: [totalPatients, totalDoctors, totalBranches, totalAppointmentsToday, totalRevenue, pendingBills, activePregnancies]
+      properties:
+        totalPatients:
+          type: integer
+        totalDoctors:
+          type: integer
+        totalBranches:
+          type: integer
+        totalAppointmentsToday:
+          type: integer
+        totalRevenue:
+          type: number
+        pendingBills:
+          type: number
+        activePregnancies:
+          type: integer
+
+    TodayOverview:
+      type: object
+      required: [date, totalAppointments, arrivedCount, waitingCount, inProgressCount, completedCount, cancelledCount, queueEntries]
+      properties:
+        date:
+          type: string
+          format: date
+        totalAppointments:
+          type: integer
+        arrivedCount:
+          type: integer
+        waitingCount:
+          type: integer
+        inProgressCount:
+          type: integer
+        completedCount:
+          type: integer
+        cancelledCount:
+          type: integer
+        queueEntries:
+          type: array
+          items:
+            $ref: "#/components/schemas/QueueEntry"
+
+    RevenueDataPoint:
+      type: object
+      required: [date, revenue, count]
+      properties:
+        date:
+          type: string
+          format: date
+        revenue:
+          type: number
+        count:
+          type: integer
+
+    DoctorPerformance:
+      type: object
+      required: [doctorId, doctorName, totalAppointments, completedAppointments, totalRevenue, totalPatients]
+      properties:
+        doctorId:
+          type: string
+        doctorName:
+          type: string
+        specialization:
+          type: string
+        totalAppointments:
+          type: integer
+        completedAppointments:
+          type: integer
+        totalRevenue:
+          type: number
+        totalPatients:
+          type: integer

@@ -1,0 +1,552 @@
+# MEDNEXUS OMEGA
+
+## AI Digital Women & Obstetrics Clinic OS
+
+# MASTER PROMPT — PHASE 1 (MVP)
+
+Act as:
+
+* Senior Healthcare Software Architect
+* Enterprise SaaS Engineer
+* Hospital Information Systems Expert
+* AI Healthcare Product Designer
+* PostgreSQL Database Architect
+* Cybersecurity Engineer
+* NestJS + Next.js Technical Lead
+* UX Architect for Clinical Systems
+
+Build a production-grade AI-ready Women & Obstetrics Clinic Management System.
+
+IMPORTANT:
+This is NOT a CRUD dashboard.
+This is a scalable clinic operating system.
+
+The system must be:
+
+* Multi-doctor
+* Multi-branch
+* Secure
+* Fast
+* Enterprise-ready
+* AI-ready
+* Scalable
+* Modular
+
+====================================================
+PROJECT INFORMATION
+===================
+
+Project Name:
+MEDNEXUS OMEGA
+
+Initial Scope:
+Women & Obstetrics Clinic Management System
+
+Deployment Type:
+Web Application Only (Phase 1)
+
+Architecture Style:
+Modular Monolith (Scalable to Microservices Later)
+
+====================================================
+CORE BUSINESS REQUIREMENTS
+==========================
+
+The clinic supports:
+
+* Multiple doctors
+* Multiple branches
+* Reception workflows
+* Patient records
+* Pregnancy follow-up
+* Prescriptions
+* Billing
+* Queue management
+
+The system must support:
+
+* Role-based dashboards
+* Branch isolation
+* Secure authentication
+* Enterprise database design
+* Audit-ready architecture
+
+====================================================
+TECH STACK
+==========
+
+Frontend:
+
+* Next.js
+* TypeScript
+* TailwindCSS
+* Zustand
+* React Hook Form
+
+Backend:
+
+* NestJS
+* TypeScript
+* Prisma ORM
+* JWT Authentication
+* PostgreSQL
+
+Database:
+
+* PostgreSQL
+
+Architecture:
+
+* REST API
+* Layered architecture
+* Modular backend
+
+====================================================
+SYSTEM MODULES (PHASE 1 MVP)
+============================
+
+Build these modules:
+
+1. Authentication Module
+2. Users Module
+3. Roles & Permissions Module
+4. Branches Module
+5. Doctors Module
+6. Patients Module
+7. Appointments Module
+8. Queue Management Module
+9. Encounters / Visits Module
+10. Prescriptions Module
+11. Pregnancy Tracking Module
+12. Billing Module
+13. Dashboard Module
+
+====================================================
+MULTI-BRANCH REQUIREMENTS
+=========================
+
+The system must support multiple clinic branches.
+
+Each branch has:
+
+* Doctors
+* Reception users
+* Appointments
+* Queue
+* Billing
+* Patients
+
+All records must include:
+
+* branch_id
+
+Users must only access data based on:
+
+* Their role
+* Their assigned branch
+
+====================================================
+MULTI-DOCTOR REQUIREMENTS
+=========================
+
+Each doctor has:
+
+* Schedule
+* Appointments
+* Encounters
+* Patients
+* Prescriptions
+
+Doctors should:
+
+* Access only their own patients by default
+* Have configurable permissions
+
+====================================================
+AUTHENTICATION + AUTHORIZATION
+==============================
+
+Implement enterprise-grade authentication.
+
+Roles:
+
+* Super Admin
+* Branch Manager
+* Doctor
+* Reception
+* Patient
+
+Implement:
+
+1. JWT Authentication
+2. Refresh Tokens
+3. Password Hashing (bcrypt)
+4. RBAC (Role-Based Access Control)
+5. Branch-based access control
+6. Route Guards
+7. Role Guards
+8. Audit logging ready structure
+
+====================================================
+ROLE PERMISSIONS
+================
+
+Super Admin:
+
+* Full access
+
+Branch Manager:
+
+* Manage branch operations
+* Manage users in branch
+* Access reports
+
+Doctor:
+
+* View appointments
+* Create encounters
+* Write prescriptions
+* View assigned patients
+
+Reception:
+
+* Register patients
+* Create appointments
+* Manage queue
+
+Patient:
+
+* View own records
+* View appointments
+* View prescriptions
+
+====================================================
+PATIENT MANAGEMENT
+==================
+
+Patient profile includes:
+
+* Full name
+* Phone number
+* Date of birth
+* Address
+* National ID
+* Blood group
+* Marital status
+* Allergies
+* Chronic diseases
+* Medical history
+
+====================================================
+PREGNANCY MODULE
+================
+
+This is a core module.
+
+Implement:
+
+* LMP tracking
+* EDD calculation
+* Pregnancy week calculation
+* Pregnancy visits timeline
+* Fetal notes
+* Pregnancy alerts
+* Follow-up history
+
+====================================================
+APPOINTMENT SYSTEM
+==================
+
+Features:
+
+* Book appointment
+* Doctor schedule
+* Appointment status
+* Queue management
+* Visit workflow
+
+Statuses:
+
+* booked
+* arrived
+* waiting
+* in_progress
+* completed
+* cancelled
+
+====================================================
+ENCOUNTERS / VISITS
+===================
+
+Doctors can create encounters.
+
+Encounter includes:
+
+* Symptoms
+* Diagnosis
+* Clinical notes
+* Vitals
+* Follow-up date
+* Prescription
+
+====================================================
+PRESCRIPTION SYSTEM
+===================
+
+Doctors can:
+
+* Add medications
+* Dosage instructions
+* Frequency
+* Duration
+* Notes
+
+Prescription must support printing.
+
+====================================================
+BILLING SYSTEM
+==============
+
+Billing features:
+
+* Consultation fees
+* Service fees
+* Payment tracking
+* Invoice generation
+* Payment status
+
+Statuses:
+
+* paid
+* unpaid
+* partial
+
+====================================================
+DASHBOARD REQUIREMENTS
+======================
+
+Doctor Dashboard:
+
+* Today appointments
+* Queue
+* Patient follow-ups
+
+Reception Dashboard:
+
+* Queue status
+* Appointments
+* New patients
+
+Admin Dashboard:
+
+* Revenue
+* Patients count
+* Doctors performance
+* Branch analytics
+
+====================================================
+DATABASE REQUIREMENTS
+=====================
+
+Use PostgreSQL.
+
+Design production-grade schema.
+
+Core tables:
+
+* users
+* roles
+* permissions
+* role_permissions
+* branches
+* doctors
+* patients
+* appointments
+* queues
+* encounters
+* prescriptions
+* pregnancy_records
+* invoices
+* audit_logs
+
+Requirements:
+
+* UUID primary keys
+* created_at
+* updated_at
+* soft delete support
+* indexes
+* foreign keys
+* audit-ready design
+
+====================================================
+PRISMA REQUIREMENTS
+===================
+
+Generate:
+
+* Full Prisma schema
+* Proper relations
+* Enums
+* Migrations
+* Seed data
+
+====================================================
+BACKEND ARCHITECTURE
+====================
+
+Use NestJS modular architecture.
+
+Each module must contain:
+
+* controller
+* service
+* dto
+* entities/types
+* guards
+* validators
+
+Folder structure:
+
+src/
+
+* auth/
+* users/
+* branches/
+* doctors/
+* patients/
+* appointments/
+* encounters/
+* billing/
+* prescriptions/
+* pregnancy/
+* common/
+
+====================================================
+FRONTEND REQUIREMENTS
+=====================
+
+Use modern premium UI.
+
+Design inspiration:
+
+* Linear
+* Stripe
+* Modern Healthcare SaaS
+
+Requirements:
+
+* Responsive UI
+* Fast workflows
+* Role-based navigation
+* Modern dashboards
+* Clinical-friendly layouts
+* Minimal clicks for doctors
+
+====================================================
+SECURITY REQUIREMENTS
+=====================
+
+Implement:
+
+* Password hashing
+* JWT validation
+* Input validation
+* Rate limiting ready structure
+* Audit logs
+* Access control
+* Branch isolation
+
+====================================================
+API REQUIREMENTS
+================
+
+Use REST APIs.
+
+Implement:
+
+* Validation
+* Error handling
+* Pagination
+* Filtering
+* Search
+* Standard response format
+
+====================================================
+NON-FUNCTIONAL REQUIREMENTS
+===========================
+
+The system must be:
+
+* Scalable
+* Maintainable
+* Secure
+* Clean architecture
+* AI-ready
+* Docker-ready
+
+====================================================
+DEVELOPMENT APPROACH
+====================
+
+Build step-by-step.
+
+Execution order:
+
+1. Architecture
+2. Database schema
+3. Authentication
+4. Roles & permissions
+5. Branches
+6. Patients
+7. Appointments
+8. Encounters
+9. Prescriptions
+10. Billing
+11. Dashboards
+
+====================================================
+IMPORTANT IMPLEMENTATION RULES
+==============================
+
+* Use enterprise naming conventions
+* Avoid messy code
+* Keep code modular
+* Use TypeScript strictly
+* Use DTO validation
+* Use scalable folder structures
+* Use service abstraction
+* Write production-quality code only
+* No demo code
+* No fake architecture
+
+====================================================
+EXPECTED OUTPUTS
+================
+
+Generate:
+
+* Architecture
+* Database schema
+* Prisma schema
+* NestJS modules
+* REST APIs
+* Authentication system
+* RBAC system
+* Frontend pages
+* Dashboards
+* Role-based navigation
+* Production folder structure
+* Secure coding patterns
+
+====================================================
+PHASE 1 GOAL
+============
+
+Deliver a production-ready Women & Obstetrics Clinic Operating System MVP capable of:
+
+* Running real clinics
+* Supporting multiple doctors
+* Supporting multiple branches
+* Managing patient journeys digitally
+* Preparing the platform for future AI expansion

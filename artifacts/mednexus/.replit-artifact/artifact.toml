@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "MEDNEXUS OMEGA"
+version = "1.0.0"
+id = "artifacts/mednexus"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18443
+
+[services.development]
+run = "pnpm --filter @workspace/mednexus run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mednexus", "run", "build" ]
+publicDir = "artifacts/mednexus/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18443"
+BASE_PATH = "/"
