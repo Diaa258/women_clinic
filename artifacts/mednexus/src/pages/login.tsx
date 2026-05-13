@@ -5,7 +5,13 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Activity } from "lucide-react";
 
 export default function Login() {
@@ -32,11 +38,12 @@ export default function Login() {
         onError: (error) => {
           toast({
             title: "Authentication failed",
-            description: error.message || "Invalid credentials. Please try again.",
+            description:
+              error.message || "Invalid credentials. Please try again.",
             variant: "destructive",
           });
         },
-      }
+      },
     );
   };
 
@@ -46,7 +53,7 @@ export default function Login() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
         <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-primary opacity-20 blur-[100px]"></div>
       </div>
-      
+
       <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
         <div className="flex justify-center mb-6">
           <div className="bg-primary/10 p-3 rounded-2xl ring-1 ring-primary/20">
@@ -64,13 +71,17 @@ export default function Login() {
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
         <Card className="border-sidebar-border bg-sidebar/50 backdrop-blur-xl shadow-2xl">
           <CardHeader>
-            <CardTitle className="text-white">Secure Login</CardTitle>
-            <CardDescription className="text-gray-400">Authenticate to access clinical systems</CardDescription>
+            <CardTitle className="text-white">Login</CardTitle>
+            <CardDescription className="text-gray-400">
+              access your clinical system
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-gray-300">Email address</Label>
+                <Label htmlFor="email" className="text-gray-300">
+                  Email address
+                </Label>
                 <Input
                   id="email"
                   type="email"
@@ -83,7 +94,9 @@ export default function Login() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-gray-300">Password</Label>
+                <Label htmlFor="password" className="text-gray-300">
+                  Password
+                </Label>
                 <Input
                   id="password"
                   type="password"
@@ -95,12 +108,12 @@ export default function Login() {
                 />
               </div>
 
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
                 className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-lg shadow-primary/25"
                 disabled={login.isPending}
               >
-                {login.isPending ? "Authenticating..." : "Initialize Session"}
+                {login.isPending ? "Authenticating..." : "Login"}
               </Button>
             </form>
           </CardContent>
