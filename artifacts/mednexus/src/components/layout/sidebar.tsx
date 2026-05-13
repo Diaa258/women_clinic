@@ -54,9 +54,9 @@ export function Sidebar() {
     <div className="w-64 bg-sidebar border-r border-sidebar-border flex flex-col h-screen text-sidebar-foreground">
       <div className="p-6">
         <h1 className="text-xl font-bold tracking-tight text-sidebar-primary-foreground">
-          MEDNEXUS <span className="text-sidebar-primary">OMEGA</span>
+          NexaFem <span className="text-sidebar-primary">Clinic</span>
         </h1>
-        <p className="text-xs text-sidebar-foreground/60 mt-1 uppercase tracking-wider">Clinical OS</p>
+        <p className="text-xs text-sidebar-foreground/60 mt-1 uppercase tracking-wider">Women &amp; Obstetrics</p>
       </div>
 
       <nav className="flex-1 overflow-y-auto px-4 space-y-1">

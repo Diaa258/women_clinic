@@ -25,7 +25,7 @@ export default function Login() {
           localStorage.setItem("refreshToken", data.refreshToken);
           toast({
             title: "Authentication successful",
-            description: "Welcome to MEDNEXUS OMEGA.",
+            description: "Welcome to NexaFem Clinic.",
           });
           setLocation("/dashboard");
         },
@@ -54,10 +54,10 @@ export default function Login() {
           </div>
         </div>
         <h2 className="mt-2 text-center text-3xl font-bold tracking-tight text-white">
-          MEDNEXUS <span className="text-primary">OMEGA</span>
+          NexaFem <span className="text-primary">Clinic</span>
         </h2>
         <p className="mt-2 text-center text-sm text-gray-400 uppercase tracking-widest font-semibold">
-          Clinical Command Center
+          Women &amp; Obstetrics Care
         </p>
       </div>
 
@@ -78,7 +78,7 @@ export default function Login() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="bg-sidebar-border/50 border-sidebar-border text-white placeholder:text-gray-500 focus-visible:ring-primary"
-                  placeholder="doctor@mednexus.app"
+                  placeholder="doctor@nexafem.clinic"
                 />
               </div>
 
